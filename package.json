@@ -1,0 +1,11 @@
+{
+  "name": "stumble-arena-backend",
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "private": true,
+  "scripts": {
+    "start": "bun StumbleArena.ts"
+  },
+  "type": "module"
+}

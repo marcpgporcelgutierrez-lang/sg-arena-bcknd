@@ -1,0 +1,21 @@
+databases:
+  - name: arena-db
+    plan: free
+    databaseName: arena
+    user: arena
+
+services:
+  - type: web
+    name: stumble-arena-backend
+    runtime: node
+    plan: free
+    buildCommand: bun install
+    startCommand: bun StumbleArena.ts
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: arena-db
+          property: connectionString
